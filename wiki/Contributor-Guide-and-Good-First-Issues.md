@@ -91,6 +91,8 @@ Then visit GitHub and click **Compare & pull request**! Link your issue in the d
 
 ## 🎯 Curated Good First Issues Catalog
 
+> **Live Issue Tracker:** Browse all **31 open issues** (including newly added beginner-friendly tasks `#183` to `#189`) on the [GitHub Issues page](https://github.com/TheVicky1/Safai_OS/issues).
+
 Below are example self-contained micro-contributions ideal for first-time contributors:
 
 | Issue ID | Area | Target File | Scope of Work | Difficulty |

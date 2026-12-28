@@ -49,6 +49,11 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
     <td align="center"><a href="https://github.com/manishaaasini"><img src="https://avatars.githubusercontent.com/u/117998650?v=4&s=128" width="64" alt="manishaaasini"/><br /><sub><b>@manishaaasini</b></sub></a></td>
     <td align="center"><a href="https://github.com/Rohiitgoswamii"><img src="https://avatars.githubusercontent.com/u/147621781?v=4&s=128" width="64" alt="Rohiitgoswamii"/><br /><sub><b>@Rohiitgoswamii</b></sub></a></td>
   </tr>
+  <tr>
+    <td align="center"><a href="https://github.com/Anik-Chowdhury"><img src="https://avatars.githubusercontent.com/u/54977516?v=4&s=128" width="64" alt="Anik-Chowdhury"/><br /><sub><b>@Anik-Chowdhury</b></sub></a></td>
+    <td align="center"><a href="https://github.com/TotallyLe1gitAccount"><img src="https://avatars.githubusercontent.com/u/161236064?v=4&s=128" width="64" alt="TotallyLe1gitAccount"/><br /><sub><b>@TotallyLe1gitAccount</b></sub></a></td>
+    <td align="center"><a href="https://github.com/supriya150207"><img src="https://avatars.githubusercontent.com/u/217093487?v=4&s=128" width="64" alt="supriya150207"/><br /><sub><b>@supriya150207</b></sub></a></td>
+  </tr>
 </table>
 <!-- CONTRIBUTORS-LIST:END -->
 
@@ -63,14 +68,18 @@ The badge and avatar gallery below fetch live data automatically from GitHub whe
 As community pull requests are accepted and merged into SafaiOS, contributors are permanently honored here in our Hall of Fame:
 
 ### 🔌 API, Schemas & Backend
+- **Lucas Longo** ([@monchorox](https://github.com/monchorox)) ([#177](https://github.com/TheVicky1/Safai_OS/pull/177), [#178](https://github.com/TheVicky1/Safai_OS/pull/178), [#179](https://github.com/TheVicky1/Safai_OS/pull/179), [#180](https://github.com/TheVicky1/Safai_OS/pull/180)) - *Added `GET /incidents/{id}/evidence` and `GET /incidents/{id}/duplicates` endpoints, deterministic `validate_split_ratios` helper, and `compute_class_prf` metrics*
 - **Isaias Morais** ([@Isaias-Morais](https://github.com/Isaias-Morais)) ([#37](https://github.com/TheVicky1/Safai_OS/pull/37)) - *Implemented Pydantic v2 health check and system telemetry schemas (`ComponentStatus`, `HealthResponse`) in `src/schemas/health.py` with expanded unit tests and explicit `pydantic` dependency declarations*
 
 ### 🧪 Testing, Fixtures & Tooling
+- **Anik Chowdhury** ([@Anik-Chowdhury](https://github.com/Anik-Chowdhury)) ([#182](https://github.com/TheVicky1/Safai_OS/pull/182)) - *Implemented `assess_image_quality` blur, darkness, and overexposure pre-check helper and unit tests in `src/utils/image_quality.py`*
+- **TotallyLe1gitAccount** ([@TotallyLe1gitAccount](https://github.com/TotallyLe1gitAccount)) ([#181](https://github.com/TheVicky1/Safai_OS/pull/181)) - *Added signed-URL path traversal validation and media security tests in `Application/Backend/app/media.py` and `test_media_security.py`*
 - **Henri Valle** ([@henrivalle](https://github.com/henrivalle)) ([#47](https://github.com/TheVicky1/Safai_OS/pull/47), [#48](https://github.com/TheVicky1/Safai_OS/pull/48)) - *Added deterministic Pillow synthetic waste-scene fixture (`tests/fixtures/synthetic_images.py`) and beginner-friendly object detection metrics glossary in `docs/EVALUATION_METHODOLOGY.md`*
 - **Tariq Mahmood** ([@TariQMah](https://github.com/TariQMah)) ([#38](https://github.com/TheVicky1/Safai_OS/pull/38)) - *Implemented standard-library mock incident seed dataset generator (`scripts/generate_mock_incidents.py`) with deterministic `--seed` support and unit tests*
 
 ### ⚙️ CI/CD, Infrastructure & Quality Engineering
 - **Sary Eljaramany** ([@saryeljaramany](https://github.com/saryeljaramany)) ([#19](https://github.com/TheVicky1/Safai_OS/pull/19)) - *Documented GitHub Actions concurrency group controls (`cancel-in-progress: true`) and Node.js 20.x matrix strategy in `docs/CI_PIPELINE.md`*
+- **Supriya** ([@supriya150207](https://github.com/supriya150207)) ([#176](https://github.com/TheVicky1/Safai_OS/pull/176)) - *Added environment variable reference table and security configuration notes to `docs/DEVELOPMENT.md`*
 
 ---
 
