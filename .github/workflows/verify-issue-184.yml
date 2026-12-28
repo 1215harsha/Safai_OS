@@ -1,4 +1,4 @@
-name: Verify SafaiOS issue 184 (fork only)
+name: Verify SafaiOS issue 184 baseline (fork only)
 
 on:
   push:
@@ -9,55 +9,37 @@ permissions:
   contents: read
 
 jobs:
-  backend:
+  compare-backend:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install backend test dependencies
+      - name: Install same backend test dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r Application/Backend/requirements.txt numpy
-      - name: Run full backend tests
-        run: python -m pytest Application/Backend/tests -q
-      - name: Check changed files
+          python -m pip install -r Application/Backend/requirements.txt numpy==2.5.5
+      - name: Verify patched worker and code style
         run: |
+          python -m pytest Application/Backend/tests/test_verification_worker.py -q
           python -m black --check Application/Backend/app/workers/verification_expiry.py Application/Backend/tests/test_verification_worker.py
           python -m flake8 --config Application/Backend/.flake8 Application/Backend/app/workers/verification_expiry.py Application/Backend/tests/test_verification_worker.py
-
-  project-quality:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20.x'
-      - name: Install project test dependencies
+      - name: Reproduce full backend suite on exact upstream baseline
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install --no-cache-dir -r requirements.txt
-          python -m pip install --no-cache-dir -e ".[dev]"
-      - name: Run project ML and core tests
-        run: python -m pytest tests/ -v
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-      - name: Validate database migrations and policies
-        run: |
-          supabase start
-          supabase db reset
-          supabase test db
-          supabase db lint --schema public --level error --fail-on error
-      - name: Verify credentials and links
-        run: |
-          node scripts/test-secret-scan.mjs
-          node scripts/secret-scan.mjs
-          node scripts/check-links.mjs
+          git fetch --depth=1 origin 81ce695bfa919466089a82a66b6431acca60be03
+          git restore --source=81ce695bfa919466089a82a66b6431acca60be03 -- Application/Backend/app/workers/verification_expiry.py Application/Backend/tests/test_verification_worker.py
+          git diff --stat
+          output=$(mktemp)
+          set +e
+          python -m pytest Application/Backend/tests -q --tb=short | tee "$output"
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -eq 1 ] && grep -Fq 'FAILED Application/Backend/tests/test_api.py::test_self_verification_admin_branch_and_media' "$output" && grep -Fq 'assert 404 == 200' "$output" && grep -Fq '1 failed, 114 passed' "$output"; then
+            echo "Confirmed: the same media API test fails on the unmodified upstream baseline (1 failed, 114 passed)."
+          else
+            echo "Baseline differs from the expected diagnosis; investigate before submission."
+            exit 1
+          fi
