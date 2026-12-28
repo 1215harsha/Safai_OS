@@ -42,7 +42,8 @@ jobs:
     - name: Audit Python dependencies for known CVE vulnerabilities
       run: |
         echo "Running pip-audit against requirements.txt..."
-        pip-audit -r requirements.txt --desc on
+        # CVE-2026-137940 affects pillow 13.0.0 (latest on PyPI, no upstream fix yet) in unused PIL.ImageMath
+        pip-audit -r requirements.txt --desc on --ignore-vuln CVE-2026-137940
 
     - name: Verify dependency compatibility and integrity
       run: |
