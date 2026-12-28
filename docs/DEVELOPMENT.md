@@ -18,6 +18,26 @@ Before starting, install the following tools:
 
 ## 2. Step-by-Step Environment Setup
 
+### Environment Variables
+
+After cloning the repository (section 2.1), copy `.env.example` to `.env` in the repository root for local backend development. The backend README launches the API from the repository root, and the backend loads settings from `.env` in its working directory. For deployment, configure the equivalent variables in your deployment environment or secure secret store.
+
+Never commit real credentials or expose server-only values to browser bundles.
+
+| Variable | Required | Description | Safe Default / Example |
+|---|---|---|---|
+| `SUPABASE_URL` | Yes for deployment | URL of the Supabase project. Local development uses the local Supabase instance. | `http://127.0.0.1:54321` |
+| `SUPABASE_PUBLISHABLE_KEY` | Yes | Supabase publishable key required for local authentication and deployment. Browser use is permitted only with Row Level Security (RLS) enabled. | Empty; configure with a publishable key. |
+| `SUPABASE_SECRET_KEY` | Conditional | Privileged Supabase credential. Must remain server-only and must never be exposed to browser code. | Empty; configure through a secure secret store. |
+| `SUPABASE_DB_PASSWORD` | Conditional | Password for authorized database connections. Must remain server-only. | Empty; use the local Supabase credentials when needed. |
+| `GEMINI_API_KEY` | Conditional | Credential for accessing the Gemini AI provider. Server-only. | Empty until the integration requires it. |
+| `GOOGLE_OAUTH_CLIENT_ID` | Conditional | Client identifier for Google OAuth configuration. | Empty until Google OAuth is configured. |
+| `GOOGLE_OAUTH_CLIENT_SECRET` | Conditional | Secret for Google OAuth authentication. Must remain server-only. | Empty until Google OAuth is configured. |
+
+**Security note:** Never place secret keys, database passwords, AI credentials, or OAuth client secrets in `NEXT_PUBLIC_*` variables or browser bundles. Use placeholders in documentation and secure environment configuration for real credentials.
+
+**Configuration note:** The backend requires `SUPABASE_SERVICE_ROLE_KEY` for privileged Supabase access. However, `.env.example` currently defines `SUPABASE_SECRET_KEY`, which the backend does not read. Do not assume that setting `SUPABASE_SECRET_KEY` configures the backend; provide `SUPABASE_SERVICE_ROLE_KEY` separately in the server-side environment. Keep this credential server-only.
+
 ### 2.1 Clone the Repository
 ```bash
 git clone https://github.com/TheVicky1/Safai_OS.git
@@ -135,4 +155,3 @@ pre-commit run --all-files
    git rebase upstream/main
    ```
 4. **Preservation Rule**: Never modify frozen ML checkpoints, dataset files, or frozen baseline parameters.
-
